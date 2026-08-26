@@ -190,7 +190,10 @@ class SyncConnection {
   }
 
   static void startListening(String masterPassword, List<Map<String, String>> Function() getLocalTotps, List<Map<String, String>> Function() getLocalPasswords, List<Map<String, String>> Function() getLocalPasswordRecycleBin, List<Map<String, String>> Function() getLocalTotpRecycleBin,
-    Future<void> Function( List<Map<String, String>> totps, List<Map<String, String>> passwords, String peerDeviceName) onSyncComplete) async {
+    Future<void> Function( List<Map<String, String>> totps, List<Map<String, String>> passwords, String peerDeviceName) onSyncComplete, {
+    String Function()? getDeviceName,
+    Map<String, String> Function()? getDeviceInfo,
+  }) async {
     stopListening();
     try {
       currServer = await ServerSocket.bind(InternetAddress.anyIPv4, syncPort);
@@ -208,6 +211,21 @@ class SyncConnection {
 
               try {
                 final msg = jsonDecode(line);
+
+                if (msg['type'] == 'DEVICE_INFO') {
+                  final myName = getDeviceName != null ? getDeviceName() : 'CipherAuth Device';
+                  final info = getDeviceInfo != null ? getDeviceInfo() : <String, String>{};
+                  final reply = jsonEncode({
+                    'type': 'DEVICE_INFO_RES',
+                    'deviceName': myName,
+                    'model': info['model'] ?? '',
+                    'platform': info['platform'] ?? '',
+                  });
+                  socket.write('$reply\n');
+                  await socket.flush();
+                  socket.close();
+                  return;
+                }
 
                 if (msg['type'] == 'REQUEST_DATA') {
                   peerDeviceName = msg['deviceName'] ?? 'Unknown Device';

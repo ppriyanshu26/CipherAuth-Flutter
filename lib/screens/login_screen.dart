@@ -174,76 +174,64 @@ class LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Login To Your Account'),
-        scrolledUnderElevation: 0,
-      ),
+      appBar: AppBar(title: const Text('Login To Your Vault'), scrolledUnderElevation: 0),
       body: LayoutBuilder(
         builder: (context, constraints) {
           return SingleChildScrollView(
             controller: scrollController,
-            padding: EdgeInsets.fromLTRB(
-              16,
-              16,
-              16,
-              16 + MediaQuery.viewInsetsOf(context).bottom,
-            ),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: Column(
-                mainAxisAlignment: keyboardOpen
-                    ? MainAxisAlignment.start
-                    : MainAxisAlignment.center,
-                children: [
-                  Image.asset('assets/icon/icon.png', width: 100, height: 100),
-                  const SizedBox(height: 12),
-                  const Text(
-                    'Your Credentials, Your Device. \nPrivacy meets Convenience.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-                  ),
-                  const SizedBox(height: 32),
-                  TextField(
-                    key: passwordFieldKey,
-                    focusNode: passwordFocus,
-                    controller: controller,
-                    obscureText: obscure,
-                    onSubmitted: (_) => login(),
-                    decoration: InputDecoration(
-                      labelText: 'Master Password',
-                      border: const OutlineInputBorder(),
-                      suffixIcon: IconButton(
-                        icon: Icon(obscure ? Icons.visibility_off : Icons.visibility),
-                        tooltip: obscure ? 'Show Password' : 'Hide Password',
-                        onPressed: () => setState(() => obscure = !obscure),
+            padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight, maxWidth: 600),
+                child: Column(
+                  mainAxisAlignment: keyboardOpen ? MainAxisAlignment.start : MainAxisAlignment.center,
+                  children: [
+                    Image.asset('assets/icon/icon.png', width: 100, height: 100),
+                    const SizedBox(height: 12),
+                    const Text('Your Credentials, Your Device. \nPrivacy meets Convenience.', textAlign: TextAlign.center, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+                    const SizedBox(height: 32),
+                    TextField(
+                      key: passwordFieldKey,
+                      focusNode: passwordFocus,
+                      controller: controller,
+                      obscureText: obscure,
+                      onSubmitted: (_) => login(),
+                      decoration: InputDecoration(
+                        labelText: 'Master Password',
+                        border: const OutlineInputBorder(),
+                        suffixIcon: IconButton(
+                          icon: Icon(obscure ? Icons.visibility_off : Icons.visibility),
+                          tooltip: obscure ? 'Show Password' : 'Hide Password',
+                          onPressed: () => setState(() => obscure = !obscure),
+                        ),
                       ),
                     ),
-                  ),
-                  if (error != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Text(error!, style: const TextStyle(color: Colors.red)),
-                    ),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: login,
-                      child: const Text('Login'),
-                    ),
-                  ),
-                  if (canUseBiometrics && isBioEnabled) ...[
+                    if (error != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(error!, style: const TextStyle(color: Colors.red)),
+                      ),
                     const SizedBox(height: 12),
                     SizedBox(
                       width: double.infinity,
-                      child: OutlinedButton.icon(
-                        onPressed: isAuthenticating ? null : bioAuth,
-                        icon: const Icon(Icons.fingerprint),
-                        label: const Text('Biometric Login'),
+                      child: ElevatedButton(
+                        onPressed: login,
+                        child: const Text('Login'),
                       ),
                     ),
+                    if (canUseBiometrics && isBioEnabled) ...[
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: isAuthenticating ? null : bioAuth,
+                          icon: const Icon(Icons.fingerprint),
+                          label: const Text('Biometric Login'),
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           );

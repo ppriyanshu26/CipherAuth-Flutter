@@ -314,100 +314,105 @@ class AddPasswordScreenState extends State<AddPasswordScreen> {
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            TextField(
-              controller: nameCtrl,
-              decoration: const InputDecoration(labelText: 'Title', border: OutlineInputBorder()),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: usernameCtrl,
-              decoration: const InputDecoration(labelText: 'Username/Email', border: OutlineInputBorder()),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: passwordCtrl,
-              obscureText: obscurePassword,
-              decoration: InputDecoration(labelText: 'Password', border: const OutlineInputBorder(),
-                suffixIcon: IconButton(
-                  icon: Icon(obscurePassword ? Icons.visibility_off : Icons.visibility),
-                  tooltip: obscurePassword ? 'Show Password' : 'Hide Password',
-                  onPressed: () => setState(() => obscurePassword = !obscurePassword),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                TextField(
+                  controller: nameCtrl,
+                  decoration: const InputDecoration(labelText: 'Title', border: OutlineInputBorder()),
                 ),
-              ),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: domainCtrl,
-              decoration: InputDecoration(labelText: 'URL', border: const OutlineInputBorder(),
-                errorText: domainCtrl.text.isNotEmpty && !isDomainValid ? getDomainErrorText() : null,
-              ),
-            ),
-            const SizedBox(height: 12),
-            DropdownButtonFormField<String?>(
-              initialValue: selectedTotpId,
-              isExpanded: true,
-              decoration: const InputDecoration(
-                labelText: 'Linked Authenticator (Optional)',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.security),
-              ),
-              items: [
-                const DropdownMenuItem<String?>(
-                  value: null,
-                  child: Text('None'),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: usernameCtrl,
+                  decoration: const InputDecoration(labelText: 'Username/Email', border: OutlineInputBorder()),
                 ),
-                ...authenticators.map((auth) {
-                  final platform = auth['platform'] ?? 'Unknown';
-                  final username = auth['username'] ?? '';
-                  final displayName = username.isNotEmpty ? '$platform ($username)' : platform;
-                  return DropdownMenuItem<String?>(
-                    value: auth['id'],
-                    child: Text(displayName, overflow: TextOverflow.ellipsis),
-                  );
-                }),
-              ],
-              onChanged: (val) {
-                setState(() {
-                  selectedTotpId = val;
-                });
-              },
-            ),
-            const SizedBox(height: 12),
-            SizedBox(
-              height: 120,
-              child: TextField(
-                controller: notesCtrl,
-                maxLines: null,
-                expands: true,
-                textAlignVertical: TextAlignVertical.top,
-                decoration: const InputDecoration(labelText: 'Notes (Optional)', border: OutlineInputBorder(), alignLabelWithHint: true),
-              ),
-            ),
-            const SizedBox(height: 16),
-            if (error != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 16),
-                child: Center(
-                  child: Text(error!, style: const TextStyle(color: Colors.red), textAlign: TextAlign.center),
-                ),
-              ),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(onPressed: savePassword, child: Text(isEditing ? 'Update' : 'Save')),
-            ),
-            if (displayDate.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 24),
-                child: Center(
-                  child: Text(displayDate,
-                    style: TextStyle(color: Colors.grey.shade600, fontSize: 12, fontStyle: FontStyle.italic),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: passwordCtrl,
+                  obscureText: obscurePassword,
+                  decoration: InputDecoration(labelText: 'Password', border: const OutlineInputBorder(),
+                    suffixIcon: IconButton(
+                      icon: Icon(obscurePassword ? Icons.visibility_off : Icons.visibility),
+                      tooltip: obscurePassword ? 'Show Password' : 'Hide Password',
+                      onPressed: () => setState(() => obscurePassword = !obscurePassword),
+                    ),
                   ),
                 ),
-              ),
-          ],
+                const SizedBox(height: 12),
+                TextField(
+                  controller: domainCtrl,
+                  decoration: InputDecoration(labelText: 'URL', border: const OutlineInputBorder(),
+                    errorText: domainCtrl.text.isNotEmpty && !isDomainValid ? getDomainErrorText() : null,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                DropdownButtonFormField<String?>(
+                  initialValue: selectedTotpId,
+                  isExpanded: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Linked Authenticator (Optional)',
+                    border: OutlineInputBorder(),
+                    prefixIcon: Icon(Icons.security),
+                  ),
+                  items: [
+                    const DropdownMenuItem<String?>(
+                      value: null,
+                      child: Text('None'),
+                    ),
+                    ...authenticators.map((auth) {
+                      final platform = auth['platform'] ?? 'Unknown';
+                      final username = auth['username'] ?? '';
+                      final displayName = username.isNotEmpty ? '$platform ($username)' : platform;
+                      return DropdownMenuItem<String?>(
+                        value: auth['id'],
+                        child: Text(displayName, overflow: TextOverflow.ellipsis),
+                      );
+                    }),
+                  ],
+                  onChanged: (val) {
+                    setState(() {
+                      selectedTotpId = val;
+                    });
+                  },
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  height: 120,
+                  child: TextField(
+                    controller: notesCtrl,
+                    maxLines: null,
+                    expands: true,
+                    textAlignVertical: TextAlignVertical.top,
+                    decoration: const InputDecoration(labelText: 'Notes (Optional)', border: OutlineInputBorder(), alignLabelWithHint: true),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                if (error != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: Center(
+                      child: Text(error!, style: const TextStyle(color: Colors.red), textAlign: TextAlign.center),
+                    ),
+                  ),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(onPressed: savePassword, child: Text(isEditing ? 'Update' : 'Save')),
+                ),
+                if (displayDate.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 24),
+                    child: Center(
+                      child: Text(displayDate,
+                        style: TextStyle(color: Colors.grey.shade600, fontSize: 12, fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
         ),
       ),
     );

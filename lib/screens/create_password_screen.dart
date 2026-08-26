@@ -11,7 +11,7 @@ class CreatePasswordScreen extends StatefulWidget {
   State<CreatePasswordScreen> createState() => CreatePasswordScreenState();
 }
 
-class CreatePasswordScreenState extends State<CreatePasswordScreen> with SingleTickerProviderStateMixin {
+class CreatePasswordScreenState extends State<CreatePasswordScreen> {
   final passwordController = TextEditingController();
   final confirmController = TextEditingController();
 
@@ -22,30 +22,28 @@ class CreatePasswordScreenState extends State<CreatePasswordScreen> with SingleT
   bool obscure1 = true;
   bool obscure2 = true;
   String? error;
-  late AnimationController animationController;
-  late Animation<double> bounceAnimation;
-  bool showHint = true; 
 
   @override
   void initState() {
     super.initState();
     passwordFocus.addListener(handleFocusChange);
     confirmFocus.addListener(handleFocusChange);
-
-    animationController = AnimationController(
-      duration: const Duration(milliseconds: 600),
-      vsync: this,
-    )..repeat(reverse: true);
-
-    bounceAnimation = Tween<double>(begin: 0.0, end: 4.0).animate(
-      CurvedAnimation(parent: animationController, curve: Curves.easeInOut),
-    );
   }
 
   void handleFocusChange() {
     if (passwordFocus.hasFocus || confirmFocus.hasFocus) {
       scrollToFirstField();
     }
+  }
+
+  void openPassphraseGenerator() {
+    FocusScope.of(context).unfocus();
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return const PassphraseGeneratorDialog();
+      },
+    );
   }
 
   void scrollToFirstField() {
@@ -119,141 +117,124 @@ class CreatePasswordScreenState extends State<CreatePasswordScreen> with SingleT
     scrollController.dispose();
     passwordFocus.dispose();
     confirmFocus.dispose();
-    animationController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final theme = Theme.of(context);
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Create Your Password'), scrolledUnderElevation: 0,
-        actions: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12.0),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(8),
-              onTap: () {
-                if (showHint) {
-                  setState(() => showHint = false);
-                }
-                FocusScope.of(context).unfocus();
-                showDialog(
-                  context: context,
-                  builder: (BuildContext context) {
-                    return const PassphraseGeneratorDialog();
-                  },
-                );
-              },
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.lock_reset),
-                    if (showHint)
-                      AnimatedBuilder(
-                        animation: bounceAnimation,
-                        builder: (context, child) {
-                          return Transform.translate(
-                            offset: Offset(0, bounceAnimation.value),
-                            child: child,
-                          );
-                        },
-                        child: const Text('Click Here!!!!', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.black)),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+      appBar: AppBar(title: const Text('Register Your Password'), scrolledUnderElevation: 0),
       body: LayoutBuilder(
         builder: (context, constraints) {
           return SingleChildScrollView(
             controller: scrollController,
-            padding: EdgeInsets.fromLTRB(
-              16,
-              16,
-              16,
-              16 + MediaQuery.viewInsetsOf(context).bottom,
-            ),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: Column(
-                mainAxisAlignment: keyboardOpen
-                    ? MainAxisAlignment.start
-                    : MainAxisAlignment.center,
-                children: [
-                  Image.asset('assets/icon/icon.png', width: 100, height: 100),
-                  const SizedBox(height: 12),
-                  const Text(
-                    'Your Credentials, Your Device. \nPrivacy meets Convenience.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-                  ),
-                  const SizedBox(height: 10),
-                  const Text(
-                    'This password will be used to keep your vault data encrypted, unreadable and completely local.\nIf you forget it, there is no way to recover your data.\nThe safety of YOUR data is YOUR responsibility.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.orange,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 32),
-                  TextField(
-                    key: passwordFieldKey,
-                    focusNode: passwordFocus,
-                    controller: passwordController,
-                    obscureText: obscure1,
-                    onSubmitted: (_) => create(),
-                    decoration: InputDecoration(
-                      labelText: 'Master Password',
-                      border: const OutlineInputBorder(),
-                      suffixIcon: IconButton(
-                        icon: Icon(obscure1 ? Icons.visibility_off : Icons.visibility),
-                        tooltip: obscure1 ? 'Show Password' : 'Hide Password',
-                        onPressed: () => setState(() => obscure1 = !obscure1),
+            padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight, maxWidth: 600),
+                child: Column(mainAxisAlignment: keyboardOpen ? MainAxisAlignment.start : MainAxisAlignment.center,
+                  children: [
+                    Image.asset('assets/icon/icon.png', width: 100, height: 100),
+                    const SizedBox(height: 12),
+                    const Text('Your Credentials, Your Device. \nPrivacy meets Convenience.', textAlign: TextAlign.center, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+                    const SizedBox(height: 10),
+                    const Text('This password will be used to keep your vault data encrypted, unreadable and completely local.\nIf you forget it, there is no way to recover your data.\nThe safety of YOUR data is YOUR responsibility.', textAlign: TextAlign.center, style: TextStyle(color: Colors.orange, fontSize: 13, fontWeight: FontWeight.w600)),
+                    const SizedBox(height: 24),
+                    Card(
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        side: BorderSide(color: theme.colorScheme.outlineVariant.withValues(alpha: 0.6)),
+                      ),
+                      color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
+                      child: Padding(
+                        padding: const EdgeInsets.all(14.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(Icons.lightbulb_outline_rounded, size: 20, color: theme.colorScheme.primary),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text('Need a memorable, strong password?', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: theme.colorScheme.onSurface),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 6),
+                            Text('Use our passphrase generator to create random multi-word passwords that are easy to remember and highly secure.', style: TextStyle(fontSize: 12.5, color: theme.colorScheme.onSurfaceVariant, height: 1.35)),
+                            const SizedBox(height: 10),
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: OutlinedButton.icon(
+                                onPressed: openPassphraseGenerator,
+                                icon: const Icon(Icons.lock_reset, size: 18),
+                                label: const Text('Generate Passphrase'),
+                                style: OutlinedButton.styleFrom(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                  textStyle: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  TextField(
-                    focusNode: confirmFocus,
-                    controller: confirmController,
-                    obscureText: obscure2,
-                    onSubmitted: (_) => create(),
-                    decoration: InputDecoration(
-                      labelText: 'Confirm Password',
-                      border: const OutlineInputBorder(),
-                      suffixIcon: IconButton(
-                        icon: Icon(obscure2 ? Icons.visibility_off : Icons.visibility),
-                        tooltip: obscure2 ? 'Show Password' : 'Hide Password',
-                        onPressed: () => setState(() => obscure2 = !obscure2),
+                    const SizedBox(height: 20),
+                    TextField(
+                      key: passwordFieldKey,
+                      focusNode: passwordFocus,
+                      controller: passwordController,
+                      obscureText: obscure1,
+                      onSubmitted: (_) => create(),
+                      decoration: InputDecoration(
+                        labelText: 'Master Password',
+                        border: const OutlineInputBorder(),
+                        suffixIcon: IconButton(
+                          icon: Icon(obscure1 ? Icons.visibility_off : Icons.visibility),
+                          tooltip: obscure1 ? 'Show Password' : 'Hide Password',
+                          onPressed: () => setState(() => obscure1 = !obscure1),
+                        ),
                       ),
                     ),
-                  ),
-                  if (error != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Text(
-                        error!,
-                        style: const TextStyle(color: Colors.red),
+                    const SizedBox(height: 12),
+                    TextField(
+                      focusNode: confirmFocus,
+                      controller: confirmController,
+                      obscureText: obscure2,
+                      onSubmitted: (_) => create(),
+                      decoration: InputDecoration(
+                        labelText: 'Confirm Password',
+                        border: const OutlineInputBorder(),
+                        suffixIcon: IconButton(
+                          icon: Icon(obscure2 ? Icons.visibility_off : Icons.visibility),
+                          tooltip: obscure2 ? 'Show Password' : 'Hide Password',
+                          onPressed: () => setState(() => obscure2 = !obscure2),
+                        ),
                       ),
                     ),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: create,
-                      child: const Text('Create'),                     
+                    if (error != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(
+                          error!,
+                          style: const TextStyle(color: Colors.red),
+                        ),
+                      ),
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: create,
+                        child: const Text('Create'),                     
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           );

@@ -14,7 +14,7 @@ class SupportScreenState extends State<SupportScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Support'), scrolledUnderElevation: 0),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.fromLTRB(16, 16, 16, MediaQuery.of(context).padding.bottom + 16),
         children: [
           const Text('Need Help?', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
@@ -29,9 +29,9 @@ class SupportScreenState extends State<SupportScreen> {
                 supportTileData([
                   const Text('Email me at:', style: TextStyle(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
-                  const SelectableText('cipherauth@ppriyanshu26.online'),
+                  const SelectableText('cipherauth@proton.me'),
                   const SizedBox(height: 8),
-                  const Text('I would typically respond within 24-48 hours.', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                  const Text('ProtonMail is an open-source end-to-end encrypted email service - the mails can only be viewed on the sender\'s and the receiver\'s accounts. Not even Proton can access them - the same privacy first policy followed by CipherAuth.', style: TextStyle(fontSize: 12, color: Colors.grey)),
                 ]),
               ],
             ),
@@ -132,7 +132,7 @@ class SupportScreenState extends State<SupportScreen> {
                   const SizedBox(height: 12),
                   const Text('Contact me at:', style: TextStyle(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
-                  const SelectableText('cipherauth@ppriyanshu26.online'),
+                  const SelectableText('cipherauth@proton.me'),
                   const SizedBox(height: 12),
                   const Text('Thankyou for using CipherAuth! I look forward to hearing from you!', style: TextStyle(fontSize: 12, color: Colors.grey)),
                 ]),

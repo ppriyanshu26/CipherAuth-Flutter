@@ -126,72 +126,75 @@ class ResetPasswordScreenState extends State<ResetPasswordScreen> {
           ),
         ],
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              TextField(
-                controller: oldPasswordController,
-                obscureText: obscureOld,
-                onSubmitted: (_) => resetPassword(),
-                decoration: InputDecoration(
-                  labelText: 'Current Password',
-                  border: const OutlineInputBorder(),
-                  suffixIcon: IconButton(
-                    icon: Icon(obscureOld ? Icons.visibility_off : Icons.visibility),
-                    tooltip: obscureOld ? 'Show Password' : 'Hide Password',
-                    onPressed: () => setState(() => obscureOld = !obscureOld),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: Column(
+              children: [
+                TextField(
+                  controller: oldPasswordController,
+                  obscureText: obscureOld,
+                  onSubmitted: (_) => resetPassword(),
+                  decoration: InputDecoration(
+                    labelText: 'Current Password',
+                    border: const OutlineInputBorder(),
+                    suffixIcon: IconButton(
+                      icon: Icon(obscureOld ? Icons.visibility_off : Icons.visibility),
+                      tooltip: obscureOld ? 'Show Password' : 'Hide Password',
+                      onPressed: () => setState(() => obscureOld = !obscureOld),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: newPasswordController,
-                obscureText: obscureNew,
-                onSubmitted: (_) => resetPassword(),
-                decoration: InputDecoration(
-                  labelText: 'New Password',
-                  border: const OutlineInputBorder(),
-                  suffixIcon: IconButton(
-                    icon: Icon(obscureNew ? Icons.visibility_off : Icons.visibility),
-                    tooltip: obscureNew ? 'Show Password' : 'Hide Password',
-                    onPressed: () => setState(() => obscureNew = !obscureNew),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: newPasswordController,
+                  obscureText: obscureNew,
+                  onSubmitted: (_) => resetPassword(),
+                  decoration: InputDecoration(
+                    labelText: 'New Password',
+                    border: const OutlineInputBorder(),
+                    suffixIcon: IconButton(
+                      icon: Icon(obscureNew ? Icons.visibility_off : Icons.visibility),
+                      tooltip: obscureNew ? 'Show Password' : 'Hide Password',
+                      onPressed: () => setState(() => obscureNew = !obscureNew),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: confirmPasswordController,
-                obscureText: obscureConfirm,
-                onSubmitted: (_) => resetPassword(),
-                decoration: InputDecoration(
-                  labelText: 'Confirm New Password',
-                  border: const OutlineInputBorder(),
-                  suffixIcon: IconButton(
-                    icon: Icon(obscureConfirm ? Icons.visibility_off : Icons.visibility),
-                    tooltip: obscureConfirm ? 'Show Password' : 'Hide Password',
-                    onPressed: () =>
-                        setState(() => obscureConfirm = !obscureConfirm),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: confirmPasswordController,
+                  obscureText: obscureConfirm,
+                  onSubmitted: (_) => resetPassword(),
+                  decoration: InputDecoration(
+                    labelText: 'Confirm New Password',
+                    border: const OutlineInputBorder(),
+                    suffixIcon: IconButton(
+                      icon: Icon(obscureConfirm ? Icons.visibility_off : Icons.visibility),
+                      tooltip: obscureConfirm ? 'Show Password' : 'Hide Password',
+                      onPressed: () =>
+                          setState(() => obscureConfirm = !obscureConfirm),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              if (error != null)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: Text(error!, style: const TextStyle(color: Colors.red), textAlign: TextAlign.center),
+                const SizedBox(height: 16),
+                if (error != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: Text(error!, style: const TextStyle(color: Colors.red), textAlign: TextAlign.center),
+                  ),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: isLoading ? null : resetPassword,
+                    child: isLoading
+                        ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                        : const Text('Reset Password'),
+                  ),
                 ),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: isLoading ? null : resetPassword,
-                  child: isLoading
-                      ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                      : const Text('Reset Password'),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

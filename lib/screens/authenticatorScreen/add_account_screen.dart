@@ -411,59 +411,64 @@ class AddAccountScreenState extends State<AddAccountScreen> with SingleTickerPro
             ),
           Padding(
             padding: const EdgeInsets.all(16),
-            child: ListView(
-              children: [
-                TextField(
-                  controller: platformCtrl,
-                  textCapitalization: TextCapitalization.words,
-                  textInputAction: TextInputAction.done,
-                  onSubmitted: (_) => saveManual(),
-                  decoration: const InputDecoration(labelText: 'Platform', border: OutlineInputBorder()),
-                ),
-                if (fromQr) ...[
-                  const SizedBox(height: 12),
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.blue.withValues(alpha: 0.1),
-                      border: Border.all(
-                        color: Colors.blue.withValues(alpha: 0.3),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 600),
+                child: ListView(
+                  children: [
+                    TextField(
+                      controller: platformCtrl,
+                      textCapitalization: TextCapitalization.words,
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => saveManual(),
+                      decoration: const InputDecoration(labelText: 'Platform', border: OutlineInputBorder()),
+                    ),
+                    if (fromQr) ...[
+                      const SizedBox(height: 12),
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: Colors.blue.withValues(alpha: 0.1),
+                          border: Border.all(
+                            color: Colors.blue.withValues(alpha: 0.3),
+                          ),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: const Text('ℹ️  The username and secret key are locked to prevent accidental changes. You can only copy them and modify the platform name if needed.',
+                          style: TextStyle(fontSize: 13, height: 1.4, color: Colors.blue),
+                          textAlign: TextAlign.center,
+                        ),
                       ),
-                      borderRadius: BorderRadius.circular(8),
+                    ],
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: usernameCtrl,
+                      readOnly: fromQr,
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => saveManual(),
+                      decoration: const InputDecoration(labelText: 'Username/Email', border: OutlineInputBorder()),
                     ),
-                    child: const Text('ℹ️  The username and secret key are locked to prevent accidental changes. You can only copy them and modify the platform name if needed.',
-                      style: TextStyle(fontSize: 13, height: 1.4, color: Colors.blue),
-                      textAlign: TextAlign.center,
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: secretCtrl,
+                      readOnly: fromQr,
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => saveManual(),
+                      decoration: const InputDecoration(labelText: 'Secret key', border: OutlineInputBorder()),
                     ),
-                  ),
-                ],
-                const SizedBox(height: 12),
-                TextField(
-                  controller: usernameCtrl,
-                  readOnly: fromQr,
-                  textInputAction: TextInputAction.done,
-                  onSubmitted: (_) => saveManual(),
-                  decoration: const InputDecoration(labelText: 'Username/Email', border: OutlineInputBorder()),
+                    const SizedBox(height: 16),
+                    if (error != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 16),
+                        child: Text(error!, style: const TextStyle(color: Colors.red), textAlign: TextAlign.center),
+                      ),
+                    ElevatedButton(
+                      onPressed: saveManual,
+                      child: const Text('Save'),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: secretCtrl,
-                  readOnly: fromQr,
-                  textInputAction: TextInputAction.done,
-                  onSubmitted: (_) => saveManual(),
-                  decoration: const InputDecoration(labelText: 'Secret key', border: OutlineInputBorder()),
-                ),
-                const SizedBox(height: 16),
-                if (error != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: Text(error!, style: const TextStyle(color: Colors.red), textAlign: TextAlign.center),
-                  ),
-                ElevatedButton(
-                  onPressed: saveManual,
-                  child: const Text('Save'),
-                ),
-              ],
+              ),
             ),
           ),
         ],

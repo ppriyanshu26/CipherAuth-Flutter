@@ -75,52 +75,57 @@ class ViewQrScreenState extends State<ViewQrScreen> {
     if (!isPasswordVerified) {
       return Scaffold(
         appBar: AppBar(title: const Text('View QR'), scrolledUnderElevation: 0),
-        body: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text('CipherAuth is developed keeping privacy in mind, be sure with who you share the QR codes.\nIt is advisable to use the sync feature to securely sync with your devices.',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: Colors.orange),
-              ),
-              const SizedBox(height: 24),
-              const Text('Enter your password to view QR codes', style: TextStyle(fontSize: 16)),
-              const SizedBox(height: 24),
-              TextField(
-                controller: passwordController,
-                obscureText: !isPasswordVisible,
-                onSubmitted: (_) => verifyPassword(),
-                decoration: InputDecoration(
-                  labelText: 'Master Password',
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                  suffixIcon: IconButton(
-                    icon: Icon(isPasswordVisible ? Icons.visibility : Icons.visibility_off),
-                    tooltip: isPasswordVisible ? 'Hide Password' : 'Show Password',
-                    onPressed: () {
-                      setState(() {
-                        isPasswordVisible = !isPasswordVisible;
-                      });
-                    },
+        body: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 600),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text('CipherAuth is developed keeping privacy in mind, be sure with who you share the QR codes.\nIt is advisable to use the sync feature to securely sync with your devices.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: Colors.orange),
                   ),
-                ),
+                  const SizedBox(height: 24),
+                  const Text('Enter your password to view QR codes', style: TextStyle(fontSize: 16)),
+                  const SizedBox(height: 24),
+                  TextField(
+                    controller: passwordController,
+                    obscureText: !isPasswordVisible,
+                    onSubmitted: (_) => verifyPassword(),
+                    decoration: InputDecoration(
+                      labelText: 'Master Password',
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                      suffixIcon: IconButton(
+                        icon: Icon(isPasswordVisible ? Icons.visibility : Icons.visibility_off),
+                        tooltip: isPasswordVisible ? 'Hide Password' : 'Show Password',
+                        onPressed: () {
+                          setState(() {
+                            isPasswordVisible = !isPasswordVisible;
+                          });
+                        },
+                      ),
+                    ),
+                  ),
+                  if (error != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Text(error!, style: const TextStyle(color: Colors.red)),
+                    ),
+                  const SizedBox(height: 16),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: isLoading ? null : verifyPassword,
+                      child: isLoading
+                          ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                          : const Text('Verify'),
+                    ),
+                  ),
+                ],
               ),
-              if (error != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(error!, style: const TextStyle(color: Colors.red)),
-                ),
-              const SizedBox(height: 16),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: isLoading ? null : verifyPassword,
-                  child: isLoading
-                      ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                      : const Text('Verify'),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       );

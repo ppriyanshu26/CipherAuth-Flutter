@@ -247,6 +247,7 @@ class RecycleBinScreenState extends State<RecycleBinScreen> {
                       : filteredItems.isEmpty
                       ? const Center(child: Text('No items match your search'))
                       : ListView.builder(
+                          padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom + 16),
                           itemCount: filteredItems.length,
                           itemBuilder: (context, index) {
                             final item = filteredItems[index];

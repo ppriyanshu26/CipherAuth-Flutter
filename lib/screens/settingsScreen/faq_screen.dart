@@ -68,7 +68,7 @@ class FaqScreen extends StatelessWidget {
           ),
           Expanded(
             child: ListView.builder(
-              padding: const EdgeInsets.all(16),
+              padding: EdgeInsets.fromLTRB(16, 16, 16, MediaQuery.of(context).padding.bottom + 16),
               itemCount: faqItems.length,
               itemBuilder: (context, index) {
                 final faq = faqItems[index];

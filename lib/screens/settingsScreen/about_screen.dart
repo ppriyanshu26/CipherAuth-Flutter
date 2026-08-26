@@ -42,14 +42,14 @@ class AboutScreen extends StatelessWidget {
                     child: Image.asset('assets/icon/icon.png', fit: BoxFit.cover),
                   ),
                   const SizedBox(height: 32),
-                  const Text('Version 8.1.0',
+                  const Text('Version 8.1.1',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 8),
                   GestureDetector(
                     onTap: () async {
-                      final Uri url = Uri.parse('https://cipherauth.ppriyanshu26.online');
+                      final Uri url = Uri.parse('https://cipherauth-ppriyanshu.vercel.app/');
                       try {
                         await launchUrl(url, mode: LaunchMode.externalApplication);
                       } catch (_) {}
@@ -205,12 +205,15 @@ class AboutScreen extends StatelessWidget {
               ),
             ),
           ),
-          Container(
+          SafeArea(
+            top: false,
+            child: Container(
             padding: const EdgeInsets.all(16),
             child: Center(
               child: Text('© 2026 Priyanshu Priyam\nThis app is source-available on GitHub.\nFor suggestions and contribution inquiries, please contact me.',
                 style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                 textAlign: TextAlign.center,
+                ),
               ),
             ),
           ),

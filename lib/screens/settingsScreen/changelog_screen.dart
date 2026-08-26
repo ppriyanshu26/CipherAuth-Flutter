@@ -14,6 +14,25 @@ class ChangelogScreen extends StatelessWidget {
 
   final List<ChangelogEntry> changelogEntries = const [
     ChangelogEntry(
+      date: '26th August, 2026',
+      version: 'One Year of CipherAuth',
+      isRelease: true,
+      points: [
+        '200th GitHub commit. A year of shipping and improving a privacy focused cross platform password manager, currently supporting Windows and Android ecosystems.',
+      ],
+    ),
+    ChangelogEntry(
+      date: '26th August, 2026',
+      version: 'v8.1.1',
+      points: [
+        'Contact details updated to ProtonMail for privacy.',
+        'Sync shows device details.',
+        'Website URL changed.',
+        'Updated the register password screen to emphasize more on passphrases.',
+        'Minor UI fixes and UX improvements.',
+      ],
+    ),
+    ChangelogEntry(
       date: '1st August, 2026',
       version: 'v8.1.0',
       points: [
@@ -272,7 +291,7 @@ class ChangelogScreen extends StatelessWidget {
           ),
           Expanded(
             child: ListView.builder(
-              padding: const EdgeInsets.all(16),
+              padding: EdgeInsets.fromLTRB(16, 16, 16, MediaQuery.of(context).padding.bottom + 16),
               itemCount: changelogEntries.length,
               itemBuilder: (context, index) {
                 final entry = changelogEntries[index];
